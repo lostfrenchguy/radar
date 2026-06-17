@@ -1,0 +1,26 @@
+FLIGHT RADAR AUTO NETLIFY
+
+Cette version sort les prix automatiquement.
+Tu n'as pas besoin de chercher une destination a la main.
+
+Elle scanne par defaut :
+GVA, ZRH, BSL, LYS, CDG, ORY
+
+Elle utilise Amadeus :
+- Flight Inspiration Search pour trouver beaucoup de destinations
+- Flight Offers Search pour verifier les meilleurs prix en temps reel
+
+Etapes :
+
+1. Cree une cle sur https://developers.amadeus.com
+2. Mets ce dossier sur GitHub
+3. Connecte GitHub a Netlify
+4. Publish directory : public
+5. Build command : vide
+6. Ajoute dans Netlify > Environment variables :
+   - AMADEUS_CLIENT_ID
+   - AMADEUS_CLIENT_SECRET
+   - AMADEUS_ENV = test
+7. Relance le deploy
+
+Ensuite tu ouvres le site et le scan part automatiquement.

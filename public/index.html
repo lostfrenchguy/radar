@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flight Radar Auto</title>
+    <meta name="description" content="Radar automatique de vrais prix de vols avec Netlify et Amadeus." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="side">
+        <div class="brand">
+          <canvas id="radarCanvas" width="92" height="92" aria-hidden="true"></canvas>
+          <div>
+            <p class="eyebrow">Flight Radar</p>
+            <h1>Auto deals</h1>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Navigation">
+          <a href="#deals">Prix trouves</a>
+          <a href="#settings">Reglages</a>
+          <a href="#log">Journal</a>
+        </nav>
+
+        <div class="status-pill" id="statusPill">
+          <span></span>
+          Pret
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Scan automatique</p>
+            <h2>Les meilleurs prix sortent tout seuls</h2>
+          </div>
+          <div class="actions">
+            <button id="scanBtn" class="icon-btn" title="Relancer le radar" aria-label="Relancer le radar">↻</button>
+            <button id="exportBtn" class="icon-btn" title="Exporter" aria-label="Exporter">⇩</button>
+            <button id="clearBtn" class="icon-btn danger" title="Effacer" aria-label="Effacer">×</button>
+          </div>
+        </header>
+
+        <section class="notice" id="setupNotice">
+          <strong>Configuration manquante :</strong>
+          ajoute `AMADEUS_CLIENT_ID` et `AMADEUS_CLIENT_SECRET` dans Netlify, puis relance le deploy.
+        </section>
+
+        <section class="stats" aria-label="Indicateurs">
+          <article>
+            <span>Meilleur prix</span>
+            <strong id="bestPrice">-</strong>
+          </article>
+          <article>
+            <span>Destinations trouvees</span>
+            <strong id="dealCount">0</strong>
+          </article>
+          <article>
+            <span>Prix verifies</span>
+            <strong id="verifiedCount">0</strong>
+          </article>
+          <article>
+            <span>Dernier scan</span>
+            <strong id="lastScan">-</strong>
+          </article>
+        </section>
+
+        <section class="layout">
+          <section id="deals" class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Resultats automatiques</p>
+                <h3>Destinations et prix</h3>
+              </div>
+              <select id="sortSelect" class="select" aria-label="Trier les resultats">
+                <option value="price">Prix</option>
+                <option value="verified">Verifies d'abord</option>
+                <option value="origin">Depart</option>
+                <option value="date">Date</option>
+              </select>
+            </div>
+            <div id="dealsList" class="deal-list"></div>
+          </section>
+
+          <aside id="settings" class="panel settings">
+            <div class="panel-head compact">
+              <div>
+                <p class="eyebrow">Reglages</p>
+                <h3>Radar auto</h3>
+              </div>
+            </div>
+
+            <form id="settingsForm" class="settings-form">
+              <label>
+                Aeroports de depart
+                <input id="originsInput" class="input" placeholder="GVA,ZRH,BSL,LYS,CDG,ORY" />
+              </label>
+              <label>
+                Prix maximum
+                <input id="maxPriceInput" class="input" type="number" min="50" step="10" placeholder="900" />
+              </label>
+              <label>
+                Duree du voyage
+                <select id="durationInput" class="input">
+                  <option value="">Toutes durees</option>
+                  <option value="3,5">Week-end 3 a 5 jours</option>
+                  <option value="6,9">Une semaine</option>
+                  <option value="10,16">Deux semaines</option>
+                </select>
+              </label>
+              <label>
+                Prix temps reel a verifier
+                <input id="verifyLimitInput" class="input" type="number" min="0" max="20" step="1" />
+              </label>
+              <label class="check-row">
+                <input id="nonStopInput" type="checkbox" />
+                Vol direct seulement
+              </label>
+              <button class="primary-btn" type="submit">Enregistrer et scanner</button>
+            </form>
+
+            <div class="small-note">
+              Le radar cherche automatiquement des destinations depuis les aeroports choisis. Les meilleurs resultats sont ensuite verifies avec l'API de vrais billets.
+            </div>
+          </aside>
+        </section>
+
+        <section id="log" class="panel log-panel">
+          <div class="panel-head compact">
+            <div>
+              <p class="eyebrow">Activite</p>
+              <h3>Journal</h3>
+            </div>
+          </div>
+          <div id="logList" class="log-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="dealTemplate">
+      <article class="deal-card">
+        <div class="deal-top">
+          <div>
+            <p class="route"></p>
+            <h4></h4>
+          </div>
+          <strong class="price"></strong>
+        </div>
+        <div class="chips">
+          <span class="chip kind"></span>
+          <span class="chip dates"></span>
+          <span class="chip trip"></span>
+          <span class="chip airline"></span>
+        </div>
+        <div class="deal-actions">
+          <a class="ghost-link google" target="_blank" rel="noreferrer">Verifier sur Google Flights</a>
+          <a class="ghost-link source" target="_blank" rel="noreferrer">Lien Amadeus</a>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
